@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai Our Code</title>
+</head>
+<style>
+    body{
+        background-color: #212121;
+        color: white;
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+
+    }
+    .center{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        gap: 10px;
+    }
+    #clock{
+        border: 1px solid white;
+        padding: 10px 30px;
+        background: orangered;
+        border-radius: 8px;
+        border: none;
+
+    }
+</style>
+<body>
+    
+
+
+    <div class="center">
+        <div><span>Your Local Time</span></div>
+        <div id="clock"></div>
+    </div>
+
+
+</body>
+<script>
+    const clock = document.querySelector("#clock");
+
+setInterval(() => {
+    let date = new Date();
+    clock.innerHTML = date.toLocaleTimeString();
+}, 1000);
+</script>
+</html>

@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traffic Light</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background: linear-gradient(135deg, #1e1e1e, #3a0ca3);
+    color:white;
+}
+
+/* main container */
+.container{
+    width:90%;
+    max-width:350px;
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* title */
+h1{
+    font-size:20px;
+    margin-bottom:15px;
+}
+
+/* traffic box */
+.light-box{
+    width:90px;
+    background:#222;
+    padding:15px;
+    margin:15px auto;
+    border-radius:12px;
+}
+
+/* lights */
+.light{
+    width:55px;
+    height:55px;
+    background:#444;
+    border-radius:50%;
+    margin:10px auto;
+    transition:0.3s;
+}
+
+/* active */
+.red.active{ background:red; box-shadow:0 0 15px red; }
+.yellow.active{ background:yellow; box-shadow:0 0 15px yellow; }
+.green.active{ background:limegreen; box-shadow:0 0 15px limegreen; }
+
+/* input */
+input{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    margin-top:10px;
+    outline:none;
+}
+
+/* button */
+button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background: linear-gradient(to right, #ff23ff, #3a0ca3);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* text */
+.append{
+    margin-top:10px;
+    font-size:16px;
+}
+
+/* mobile tweaks */
+@media (max-width:400px){
+    h1{
+        font-size:18px;
+    }
+    .light{
+        width:50px;
+        height:50px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Traffic Light 🚦</h1>
+
+<div class="light-box">
+    <div class="light red"></div>
+    <div class="light yellow"></div>
+    <div class="light green"></div>
+</div>
+
+<input type="text" id="userInput" placeholder="Enter red / yellow / green">
+
+<button class="subbtn">Check</button>
+
+<p class="append"></p>
+
+</div>
+
+<script>
+const user = document.querySelector("#userInput")
+const sub = document.querySelector(".subbtn")
+const p = document.querySelector(".append")
+
+const red = document.querySelector(".red")
+const yellow = document.querySelector(".yellow")
+const green = document.querySelector(".green")
+
+sub.addEventListener("click",()=>{
+
+    const value = user.value.toLowerCase().trim()
+
+    red.classList.remove("active")
+    yellow.classList.remove("active")
+    green.classList.remove("active")
+
+    if(value === "red"){
+        red.classList.add("active")
+        p.innerHTML = "Must Stop"
+    }else if(value === "yellow"){
+        yellow.classList.add("active")
+        p.innerHTML = "Ready to Go"
+    }else if(value === "green"){
+        green.classList.add("active")
+        p.innerHTML = "Let's Go"
+    }else{
+        p.innerHTML = "Invalid Signal ❌"
+    }
+
+})
+</script>
+
+</body>
+</html>

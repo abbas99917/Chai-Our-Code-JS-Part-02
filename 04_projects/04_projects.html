@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai Our Code</title>
+</head>
+<style>
+    body{
+        background-color: #212121;
+        color: #fff;
+        height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .parent{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+    }
+    p{
+        text-transform: capitalize;
+    }
+    .child{
+        background-color: #fff;
+        padding: 20px 40px;
+        color: black;
+        border-radius: 10px;
+        box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.1);
+
+    }
+.guessSubmit {
+    padding: 10px 25px;
+    background: linear-gradient(to right, #fc4f0b 50%, #ec0b74);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+}
+.guessField{
+    padding: 5px 10px;
+    
+}
+.form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+label{
+    font-weight: bold   ;
+}
+</style>
+<body>
+    <div class="parent">
+        <h1>Number Guessing Game</h1>
+        <p>try and guess the number  between 1 and 100.</p>
+        <p>you have 10 attemps to guess the right number.</p>
+        <div class="child">
+          <form action="" class="form">
+            <label for="">Guess A Number</label>
+            <input type="text" id="guessField" class="guessField">
+            <input type="submit" id="subt" value="Sumbit Guess" class="guessSubmit">
+          </form>
+          <div class="resultParas">
+              <p>Previous Guess:  <span class="guesses"></span></p>
+            <p>Guesses Remainging:  <span class="lastResult">10</span></p>
+            <p class="lowerHi"></p>
+          </div>
+        </div>
+    </div>
+</body>
+</html>

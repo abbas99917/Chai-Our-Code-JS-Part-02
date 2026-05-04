@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai our Code</title>
+    <style>
+        body{
+            /* display: flex;
+            justify-content: center;
+            align-items: center; */
+            height: 100vh;
+            width: 100%;
+        }
+
+        .parent{
+            border: 1px solid black;
+            display: flex;
+            height: 50%;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        h1{
+            text-align: center;
+        }
+        .buttons{
+            height: 100px;
+            width: 100px;
+            border: 1px solid black;
+            cursor: pointer;
+        }
+        #grey{
+            background-color: grey;
+        }
+        #blue{
+            background-color: blue;
+        }
+        #pink{
+            background-color: pink;
+        }
+        #yellow{
+            background-color: yellow;
+        }
+
+    </style>
+</head>
+<body>
+    
+<h1>Color Scheme Switcher</h1>
+<div class="parent">
+    <div class="buttons" id="grey"></div>
+    <div class="buttons" id="blue"></div>
+    <div class="buttons" id="pink"></div>
+    <div class="buttons" id="yellow"></div>
+</div>
+
+
+</body>
+<script>
+    const buttons = document.querySelectorAll(".buttons")
+    const body = document.querySelector("body")
+buttons.forEach((button)=>{
+    button.addEventListener("click", (e)=>{
+        if(e.target.id === "grey"){
+            body.style.backgroundColor = "grey"
+        }
+        if(e.target.id === "blue"){
+            body.style.backgroundColor = "blue"
+        }
+        if(e.target.id === "pink"){
+            body.style.backgroundColor = "pink"
+        }
+        if(e.target.id === "yellow"){
+            body.style.backgroundColor = "yellow"
+        }
+    })
+})
+</script>
+</html>

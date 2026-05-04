@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai Our Code</title>
+</head>
+<style>
+    h1{
+        text-align: center;
+    }
+    form{
+        border: 1px solid black;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        justify-content: center;
+        align-items: center;
+        height: 50vh;
+    }
+    button{
+        padding: 10px 20px;
+        background-color: orange;
+        border: none;
+        color: #fff;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+    .parent{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 400px;
+        padding: 30px;
+        border: 1px solid;
+
+    }
+    p{
+        font-weight: bold;
+    }
+</style>
+<body>
+    <form action="">
+        <h1>BMI CALCULATOR</h1>
+      <div class="parent">
+         <div>
+         <label for="">Height in CM</label>
+        <input type="text" id="height">
+       </div>
+      <div>
+          <label for="">weight in KG</label>
+        <input type="text" id="weight">
+    </div>
+    <div>
+    <button>Calculate</button>
+    <div class="result"></div>
+
+    </div>
+      </div>
+      <p>BMI Weight Guide</p>
+    </form>
+</body>
+<script>
+
+    const form = document.querySelector("form")
+
+    form.addEventListener("submit",(e)=>{
+        e.preventDefault()
+
+        const height = parseInt(document.querySelector("#height").value)
+        const weight = parseInt(document.querySelector("#weight").value)
+        const result = document.querySelector(".result")
+
+        if(height === "" || height < 0 || isNaN(height)){
+            result.innerHTML = `please give a valid height ${height}`;
+        }else if(weight === "" || weight < 0 || isNaN(weight)){
+            result.innerHTML = `Please give a valid weight ${weight}`
+        }else{
+            const bmi = (weight / ((height * height)/10000)).toFixed(2);
+            result.innerHTML = `<span>${bmi}</span>`
+        }
+    })
+</script>
+</html>

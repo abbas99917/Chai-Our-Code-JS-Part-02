@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai our Code</title>
+</head>
+<body>
+    
+
+
+</body>
+    <script>
+        const div = document.createElement("div") 
+      div.className = "main"
+      console.log(div)
+      div.setAttribute("title", "generated title")
+      div.style.backgroundColor = "green"
+      const addText = document.createTextNode("Chai our Code")
+      div.appendChild(addText)
+      document.body.appendChild(div)
+      
+     
+    </script>
+</html>
