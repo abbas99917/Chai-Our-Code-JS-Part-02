@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | sync | Asynchronous</title>
+</head>
+<body>
+    
+<h1>Chai our code</h1>
+<button id="stop">stop</button>
+
+<script>
+
+
+// // synchronous behavior
+// console.log("Start");
+
+// function slowTask() {
+//   for (let i = 0; i < 1e9; i++) {} // time lag raha hai
+//   console.log("Task Done");
+// }
+
+// slowTask();
+
+// console.log("End");
+
+
+
+//     // Asynchronous
+//     console.log("Start");
+
+// setTimeout(() => {
+//   console.log("Task Done");
+// }, 5000); // 2 seconds delay
+
+// console.log("End");
+
+// ========================================+++++++++++++++++++++++++++==================================//
+
+
+// setTimeout(function(){
+//     console.log("muhammad abbas")
+// },5000)
+
+// const sayAbbs = function(){
+//     console.log("hi abbas")
+// }
+// setTimeout(sayAbbs, 4000) // reference code
+
+
+
+
+const changText = function(){
+ const text =   document.querySelector("h1")
+ text.innerHTML = "best js series"
+
+}
+const changeMe = setTimeout(changText, 4000)
+
+document.querySelector("#stop").addEventListener("click", function(){
+    clearTimeout(changeMe)
+    console.log("stopped")
+})
+
+
+
+
+</script>    
+</body>
+</html>

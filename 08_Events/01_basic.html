@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Chai our Code | Events</title>
+    <style>
+        .wrapper{
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        justify-content: center;
+        align-items: center;
+       
+
+        }
+     .box{
+        height: 80px;
+        width: 80px;
+        border: 1px solid black;
+        cursor: pointer;
+     
+     }
+     .green{
+        background-color: green;
+     }
+     .yellow{
+        background-color: yellow;
+     }
+     .blue{
+        background-color: blue;
+     }
+     .black{
+        background-color: black;
+     }
+     .pink{
+        background-color: pink;
+     }
+     .red{
+        background-color: red;
+     }
+     .orange{
+        background-color: orange;
+     }
+     
+    </style>
+</head>
+<body>
+    
+<!-- <div class="wrapper">
+    <div class="box  green"></div>
+    <div class="box  yellow"></div>
+    <div class="box  blue"></div>
+    <div class="box  black"></div>
+    <div class="box  pink"></div>
+    <div class="box  orange"></div>
+    <div class="box  red"></div>
+</div> -->
+
+
+    <ul id="images">
+        <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp3lKIVb5-cE-iuH1QlhBt5NTbsrESihkR0A&s" id="beach" alt="beach"></li>
+        <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK2xdMzOvt_yWta4MOyrOklNYA2stRJD0xTw&s" id="flower" alt="flower"></li>
+        <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK2xdMzOvt_yWta4MOyrOklNYA2stRJD0xTw&s" id="hotel" alt="hotel"></li>
+        <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSurLOmv6ppeTnPesZP7x6JfBzXobhddMCdcw&s" id="forest" alt="forest"></li>
+        <li><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSurLOmv6ppeTnPesZP7x6JfBzXobhddMCdcw&s" id="bulb" alt="bulb"></li>
+    </ul>
+    
+    
+    
+    
+
+<a href="www.google.com" id="google">Google</a>
+
+<script>
+
+// Event bubbling: 
+// goes from child to parent-- child => parent, up (default behavior)
+
+// Event Capturing:
+// goes from parent to child -- parent => child , down 
+
+    // Event bubbling (default behavior = false )
+    // document.querySelector(".black").addEventListener("click",(e)=>{
+    //    console.log("child  is click")
+    // }) 
+
+    // // Event capturing
+    // document.querySelector(".wrapper").addEventListener("click", (e)=>{
+    //     console.log("parent is click")
+    // } , true ) // capturing enable
+
+
+    // preventDefault()
+//     document.querySelector("#google").addEventListener("click",(e)=>{
+//     e.preventDefault()
+//     // e.stopPropagation()
+//     console.log("google is clicked")
+// })
+
+ document.querySelector("#images").addEventListener("click", function(e){
+    console.log(e.target.tagName);
+    if(e.target.tagName === "IMG"){
+        console.log(e.target.id)
+        let removeIt = e.target.parentNode
+        removeIt.remove()
+    }
+ })
+
+</script>
+ 
+</body>
+</html>

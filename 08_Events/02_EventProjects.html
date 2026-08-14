@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOM | Chai our Code | Event</title>
+</head>
+<body id="body">
+
+<!-- // task 01 -->
+<button id="btn">Count</button>
+<p id="count">Count: </p>
+
+
+<!-- // task 02 -->
+<button id="bgChange">BackgroundColor</button>
+
+<!-- // task 03 -->
+<input type="text" id="live">
+<p class="liveMessage"></p>
+
+<!-- task 04 -->
+<form action="" class="form">
+<input type="text">
+<button type="submit">submit</button>
+</form>
+
+
+<!-- toDOlist -->
+<input type="text" placeholder="addTask" id="add">
+<ul class="list"></ul>
+<button class="addTast">addTask</button>
+
+</body>
+<script>
+
+// task 01
+const btn = document.getElementById("btn")
+const updateCount = document.getElementById("count")
+let count = 1;
+btn.addEventListener("click", ()=>{
+updateCount.innerHTML = `Count: ${count++}`;
+})
+
+// task 02
+const button = document.querySelector("#bgChange")
+const body = document.getElementById("body")
+button.addEventListener("click", ()=>{
+body.style.backgroundColor = `rgb(${Math.random()*255},${Math.random()*255},${Math.random()*255}`
+})
+
+// task 03
+const live = document.querySelector("#live")
+live.addEventListener("input",(e)=>{
+const message = document.querySelector(".liveMessage")
+message.innerHTML = e.target.value;
+
+})
+
+// task 04
+document.querySelector(".form").addEventListener("submit",(e)=>{
+e.preventDefault();
+alert("form submit without page reload")
+})
+
+
+// todoList
+const add = document.querySelector("#add")
+const ul = document.querySelector(".list")
+const btns = document.querySelector(".addTast")
+
+btns.addEventListener("click",()=>{
+const li = document.createElement("li")
+li.innerHTML = add.value;
+ul.appendChild(li);
+const button = document.createElement("button")
+button.innerHTML  = "Delete Task"
+li.appendChild(button)
+button.addEventListener("click",()=>{
+li.remove();
+})
+
+
+add.value = ""
+
+
+})
+
+
+
+</script>
+</html>
